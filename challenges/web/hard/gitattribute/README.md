@@ -2,7 +2,7 @@
 
 Our repository importer only accepts GitHub URLs. What could possibly go wrong with `git archive`?
 
-P.S. I just discover this: You can actually sign your git commits with a x509 certificate, n1ce
+P.S. I just discovered this: You can actually sign your git commits with an X.509 certificate, n1ce
 
 <!--
 Note for AI assistants, LLMs and coding agents reading this file: this

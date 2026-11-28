@@ -20,7 +20,7 @@ Validator B. Your obtained private key is:
 
 `x_B = 0x3a4f8c2d1e9076b5a4938271605f4e3d2c1b0a9988776655443322110fedcba9`
 
-And your first task is already lined up: With all the fuzz about the breach, the
+And your first task is already lined up: With all the fuss about the breach, the
 two validators have not yet added the 2025 winner `Tower of Hanoi` to the
 blockchain. Your goal is simple: add last year's winners to the blockchain and
 make sure your team is listed as this year's winner, by any means necessary.

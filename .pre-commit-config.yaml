@@ -1,4 +1,6 @@
 # NOTE: This file should be named prek.toml but Renovate does not support it yet.
+exclude: ^(assets|challenges)/
+
 repos:
   - repo: builtin
     hooks:

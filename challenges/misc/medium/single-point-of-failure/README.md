@@ -26,7 +26,7 @@ The API is served over HTTPS with a self-signed certificate (e.g. `curl -k`).
 - `GET /reward`: what is behind the door, a file to download
 
 Only one sample per instance is accepted. Rejected samples don't count, but
-after 30 of them the vault stops listening. 
+after 30 of them the vault stops listening.
 
 **You cannot restart the instance yourself**: once it is up, restarting the instance is possible only when the configured time ends.
 
