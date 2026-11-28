@@ -1,0 +1,35 @@
+# Docker build-context exclusions.
+#
+# The production image is built from the generated ./dist tree (see build.sh /
+# scripts/make_dist.py); make_dist copies this file into dist/ so that context
+# honors it too. Entries also keep organizer-only material out of any build
+# run straight from the challenge root.
+
+# Organizer-only material (never enters any image)
+flag.txt
+walkthrough.md
+README.md
+build.sh
+justfile
+TODOS.md
+docs/
+sources/
+scripts/
+assets/
+
+# Build artifacts / VCS / tooling
+dist/
+*.zip
+.git
+.gitignore
+.dockerignore
+.zipignore
+.ignore
+
+# Python caches and tests/solve (also stripped by make_dist)
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+src/tests/
+src/solve/

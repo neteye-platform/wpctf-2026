@@ -1,0 +1,32 @@
+# Exclusions for <challenge>.zip, the player-facing source distribution.
+#
+# build.sh zips the redacted ./dist drop (already free of tests/, solve/, and
+# the real flag); these patterns additionally guarantee that organizer-only
+# material and build artifacts never ship, even if the zip is produced from a
+# wider context.
+
+# Organizer-only material
+flag.txt
+exploit.py
+walkthrough.md
+build.sh
+TODOS.md
+docs/
+sources/
+assets/
+
+# VCS / tooling / artifacts
+.git
+.gitignore
+.dockerignore
+.zipignore
+.ignore
+*.zip
+
+# Python caches and tests/solve
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+tests/
+solve/

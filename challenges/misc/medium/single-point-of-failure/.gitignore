@@ -1,0 +1,16 @@
+# local python environments
+.venv/
+venv/
+env/
+__pycache__/
+
+# build output
+*.zip
+challenge/assets/
+
+# solver output
+*.keras
+flag.png
+
+# generator debug output (--debug-dir)
+debug/

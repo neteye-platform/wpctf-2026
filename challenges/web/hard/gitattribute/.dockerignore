@@ -1,0 +1,7 @@
+*.md
+*.zip
+.zipignore
+build.sh
+exploit.py
+flag.txt
+node_modules

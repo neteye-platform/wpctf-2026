@@ -1,0 +1,7 @@
+# keep the build context minimal: only generator, VM source and flag are needed
+*
+!Makefile
+!flag.txt
+!compiler/build.py
+!compiler/isa.py
+!vm/vm.c

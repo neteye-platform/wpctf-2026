@@ -1,0 +1,19 @@
+# local python environments
+.venv/
+venv/
+env/
+__pycache__/
+
+# build output
+*.zip
+# binaries shipped in the challenge zip, extracted from the docker image
+cellarkeeper
+libc.so.6
+ld-linux-x86-64.so.2
+
+# player-zip staging dir: only the placeholder flag is committed.
+# The repo-root .gitignore ignores every dist/ directory wholesale; re-include
+# the dir itself first so the negation below can actually reach the file.
+!dist/
+dist/*
+!dist/flag.txt

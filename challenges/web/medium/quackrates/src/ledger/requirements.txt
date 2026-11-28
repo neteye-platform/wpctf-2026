@@ -1,0 +1,7 @@
+#R# ledger service — Python dependencies (frozen contract § directory layout)
+fastapi
+uvicorn[standard]
+sqlalchemy>=2
+psycopg[binary]
+python-multipart
+pydantic

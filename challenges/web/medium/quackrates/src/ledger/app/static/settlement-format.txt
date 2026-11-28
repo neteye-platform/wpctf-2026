@@ -1,0 +1,25 @@
+QuackBank settlement intake -- format notes (draft)
+===================================================
+
+Work in progress. Settlement files are pipe-delimited, one record per
+line, UTF-8. Upload with:
+
+    POST /v1/settlements        multipart/form-data, field name: file
+
+The posting line looks like this:
+
+  L|DEBIT|CREDIT|AMT|CUR|MEMO      (one or more per file)
+
+AMT is an unsigned decimal, CUR is the line currency, MEMO is used to put 
+invoice number or movement description. Files also need a header and a trailer
+record; work out what they carry from the sample below and whatever
+the intake complains about.
+
+TODO  document all of this properly... rules, limits, verdict codes.
+
+Example
+-------
+  H|TEAM-ACCT|USD|2026-10-12
+  L|TEAM-ACCT|LIBERTY-USD|250.00|USD|Invoice 4471
+  L|TEAM-ACCT|TEAM-ACCT|80.00|USD|Internal holdback
+  T|2|330.00

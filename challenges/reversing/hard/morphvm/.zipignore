@@ -1,0 +1,18 @@
+# The handout zip is assembled explicitly in build.sh from:
+#   morphvm
+# Everything below must NEVER end up in the player handout:
+compiler/
+vm/
+tools/
+build/
+flag.txt
+exploit.py
+walkthrough.md
+build.sh
+Makefile
+Dockerfile.build
+README.md
+.dockerignore
+.zipignore
+.gitignore
+*.zip

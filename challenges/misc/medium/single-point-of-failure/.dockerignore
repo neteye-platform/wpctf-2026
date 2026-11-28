@@ -1,0 +1,7 @@
+# Only the files copied by the Dockerfile, the flag is passed as a build secret
+*
+!generator/requirements.txt
+!generator/generate_model.py
+!challenge/requirements.txt
+!challenge/app.py
+!challenge/svm_pin.py

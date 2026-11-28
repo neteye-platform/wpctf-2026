@@ -1,0 +1,1 @@
+WPCTF{d3sync_m0n3y_sql1_st0r3d_xss_dp0p_fun}

@@ -1,0 +1,10 @@
+# Only the files copied by the Dockerfile. The flag is embedded into the image as
+# a plain file (COPY flag.txt -> /app/flag.txt) per
+# docs/adr/0002-binary-handout-build-time-flag.md, so flag.txt must be in the
+# build context; the player zip is staged from dist/ and ships only the
+# placeholder dist/flag.txt, never this file.
+*
+!src/
+!src/cellarkeeper.c
+!Makefile
+!flag.txt

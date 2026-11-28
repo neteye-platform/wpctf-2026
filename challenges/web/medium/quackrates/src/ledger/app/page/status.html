@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Service status · QuackBank</title>
+  <link rel="icon" href="/bank/static/theme/icons/duck-coin.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/bank/static/theme/css/base.css">
+  <link rel="stylesheet" href="/bank/static/portal.css">
+  <script src="/bank/static/portal.js" defer></script>
+</head>
+<body data-page="status">
+  <div class="screen-effect screen-effect--one" aria-hidden="true"></div>
+  <div class="screen-effect screen-effect--two" aria-hidden="true"></div>
+  <div class="govbar"><span><img src="/bank/static/theme/icons/flag.svg" alt="">WP CTF 2026</span><span>Play · Pwn · Peak</span></div>
+  <div class="container crt">
+  <header class="masthead">
+    <a class="brand" href="/bank" aria-label="QuackBank Ledger Portal home"><span class="crest" aria-hidden="true"><img src="/bank/static/theme/icons/duck-coin.svg" alt=""></span><span class="brand-copy"><strong>QuackBank</strong><small>Ledger Portal <i>Est. 1873</i></small></span></a>
+    <div class="masthead-mark"><span>QUACKBANK · EST. 1873</span><span>NOTHING TO HIDE</span></div>
+  </header>
+  <nav class="primary-nav" aria-label="Main navigation"><a href="/bank">Portal</a><a href="/bank/accounts">Accounts</a><a href="/bank/transactions">Transactions</a><a href="/bank/settlements">Settlements</a><a href="/bank/receipt">Receipt</a><a href="/bank/submit">Submit</a><a href="/bank/docs">Docs</a><a href="/status" class="active" aria-current="page">Status</a><a href="/bank/about">About</a></nav>
+  <main class="page-shell status-page">
+    <div class="page-heading"><div><p class="eyebrow">SERVICE INFORMATION · LIVE</p><h1 class="heading" data-content="Service status">Service status</h1><p class="lede">Current availability for QuackBank services.</p></div><span class="folio">SERVICE<br>NOTICE</span></div>
+    <div class="status-board"><article class="status-tile"><div class="tile-top"><span class="tile-number">01</span><span id="status-ledger-light" class="status-light"></span></div><h2>Ledger</h2><p id="status-ledger-state" class="tile-state">Checking availability</p><p class="tile-description">Account and settlement services</p></article><article class="status-tile"><div class="tile-top"><span class="tile-number">02</span><span class="status-light operational"></span></div><h2>Rates</h2><p class="tile-state">Operational</p><p class="tile-description">Rates information service</p></article><article class="status-tile"><div class="tile-top"><span class="tile-number">03</span><span class="status-light operational"></span></div><h2>Desk</h2><p class="tile-state">Operational</p><p class="tile-description">Customer service desk</p></article></div>
+    <p id="status-updated" class="status-footnote" role="status">Availability check in progress.</p>
+  </main>
+  <footer class="site-footer"><span>QuackBank Ledger · Est. 1873</span><span>Nothing to hide · Records maintained with care</span><img src="/bank/static/theme/icons/chequered.svg" alt="" width="32" height="20"></footer>
+</div>
+</body>
+</html>

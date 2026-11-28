@@ -1,0 +1,10 @@
+*.md
+*.zip
+.zipignore
+build.sh
+exploit.py
+flag.txt
+target
+.git
+.gitignore
+__pycache__

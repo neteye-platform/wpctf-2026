@@ -1,0 +1,7 @@
+# Build outputs and tests are not needed in the image.
+challenge/target
+challenge/tests
+PLAN.md
+README.md
+build.sh
+*.zip

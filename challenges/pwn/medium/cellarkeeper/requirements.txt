@@ -1,0 +1,3 @@
+# Python deps for exploit.py and exploit/check_seccomp.py:
+#   python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+pwntools==4.15.0

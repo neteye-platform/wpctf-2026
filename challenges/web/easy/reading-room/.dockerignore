@@ -1,0 +1,19 @@
+# Build-context exclusions for the Docker image.
+# The flag never travels through the context at all: build.sh streams it
+# as a BuildKit secret (--secret id=flag), which leaves no trace in
+# `docker history`.
+
+# Organizer-only material
+flag.txt
+exploit.py
+walkthrough.md
+README.md
+build.sh
+docker-compose.yml
+.zipignore
+.git
+.gitignore
+*.zip
+__pycache__
+*.pyc
+node_modules

@@ -1,0 +1,109 @@
+#R# =============================================================================
+#R# Caddyfile — two public origins, one reverse-proxy boundary (ADR-0005)
+#R#
+#R# Authoritative routes: .slim/deepwork/frozen-contract.md § "Caddy routes".
+#R#   app.ctf.quack   Keycloak + QuackRates + rate API   (NO /flag route)
+#R#   flag.ctf.quack  ONLY /flag  -> resource server; everything else 404
+#R#
+#R# DPoP makes this file load-bearing: backends reconstruct the public URL from
+#R# the forwarded Host / X-Forwarded-Proto, so we preserve `Host {host}` and set
+#R# X-Forwarded-Host. X-Forwarded-Proto is set by Caddy's reverse_proxy default.
+#R#
+#R# TLS: Caddy's internal CA (local challenge deployment). Certs land in the
+#R# Caddy data dir (pki/authorities/local/root.crt); the entrypoint installs
+#R# that root into the system trust store.
+#R# =============================================================================
+
+{
+#R# No need for the admin API inside the challenge container.
+	admin off
+	persist_config off
+#R# HTTPS only: no :80 listener or HTTP->HTTPS redirect. Behind a remapped
+#R# port the redirect drops the port and lands players on the wrong host.
+	auto_https disable_redirects
+	log {
+		level ERROR
+	}
+}
+
+app.ctf.quack {
+	tls internal
+
+#R# --- Keycloak ------------------------------------------------------------
+#R# Realms, well-known resources, admin console, Keycloak's static assets.
+	@keycloak path /realms/*
+	handle @keycloak {
+		reverse_proxy keycloak:8080 {
+			header_up Host {host}
+			header_up X-Forwarded-Host {host}
+		}
+	}
+
+#R# --- Resource server: rate API (application origin only) ------------------
+	@rates path /rates*
+	handle @rates {
+		reverse_proxy resource_server:8002 {
+			header_up Host {host}
+			header_up X-Forwarded-Host {host}
+		}
+	}
+
+#R# --- Ledger: unauthenticated settlement intake + public records ----------
+#R# Entry point of the chain (ADR-0001). Backend port stays private; Caddy is
+#R# the sole boundary (ADR-0005). Covers POST /v1/settlements, GET
+#R# /v1/settlements/:id, and the public per-account transaction record.
+	@ledger path /v1/*
+	handle @ledger {
+		reverse_proxy ledger:8001 {
+			header_up Host {host}
+			header_up X-Forwarded-Host {host}
+		}
+	}
+
+#R# --- QuackRates: rate feed + page + static assets -------------------------
+	@feed path /feed*
+	handle @feed {
+		reverse_proxy quackrates:8003 {
+			header_up Host {host}
+			header_up X-Forwarded-Host {host}
+		}
+	}
+
+#R# --- Ledger portal: web UI, record reads, ops pages -----------------------
+#R# Portal lives under /bank plus root-level /robots.txt and /status; the
+#R# desk page keeps `/` via the catch-all below. Same ledger backend as
+#R# @ledger.
+	@portal path /bank /bank/* /robots.txt /status
+	handle @portal {
+		reverse_proxy ledger:8001 {
+			header_up Host {host}
+			header_up X-Forwarded-Host {host}
+		}
+	}
+
+#R# Catch-all for `/` and static assets. NOTE (contract): there is
+#R# deliberately NO /flag route on the application origin.
+	handle {
+		reverse_proxy quackrates:8003 {
+			header_up Host {host}
+			header_up X-Forwarded-Host {host}
+		}
+	}
+}
+
+flag.ctf.quack {
+	tls internal
+
+#R# The flag origin serves exactly one route; the resource server
+#R# distinguishes flag vs rates by the forwarded Host header.
+	handle /flag {
+		reverse_proxy resource_server:8002 {
+			header_up Host {host}
+			header_up X-Forwarded-Host {host}
+		}
+	}
+
+	handle {
+		respond "not found" 404
+	}
+}

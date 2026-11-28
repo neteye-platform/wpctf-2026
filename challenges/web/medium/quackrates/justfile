@@ -1,0 +1,144 @@
+# QuackRates CTF — build & run recipes (podman)
+#
+#   just            # list recipes
+#   just build      # build the single-container image
+#   just run        # launch a disposable instance (detached)
+#   just wait       # block until all services report RUNNING
+#   just solve      # run the player-facing exploit.py from the host vs the instance
+#   just logs        / just status / just shell / just stop / just clean
+#
+# NOTE on ports: rootless podman cannot bind host ports <1024, so by default both
+# origins are served just by HTTPS at port 8443. `just solve` runs exploit.py on
+# the HOST and connects through that published port (SNI/Host keep the virtual-host
+# names), so it works as-is. Its exfil collector therefore listens on a separate
+# host port (1337) that the container can reach back at via host.docker.internal.
+# For a faithful HOST-side browser solve (app.ctf.quack on :443), run
+# rootful:  sudo just HTTPS_PORT=443 run
+
+image      := "quackrates-ctf"
+name       := "quackrates-ctf"
+dockerfile := "src/Dockerfile"
+context    := "src"
+HTTPS_PORT := env_var_or_default("HTTPS_PORT", "8443")
+
+# Show available recipes
+default:
+    @just --list
+
+# Re-render the flag images into assets/ from flag.txt (REAL) and a DECOY.
+# Run this whenever flag.txt changes; both images are committed to the repo.
+render-flags:
+    FLAG="$(tr -d '\n' < flag.txt)" FLAG_TEMPLATE=assets/empty_flag.jpg FLAG_IMAGE_PATH=assets/flag.jpg python3 assets/render_flag.py
+    FLAG="WPCTF{redacted}" FLAG_TEMPLATE=assets/empty_flag.jpg FLAG_IMAGE_PATH=assets/flag.decoy.jpg python3 assets/render_flag.py
+    @echo "re-rendered assets/flag.jpg (real) + assets/flag.decoy.jpg (decoy)"
+
+# Stage the pre-rendered REAL flag image into the src build context (gitignored).
+_stage-flag-src:
+    cp assets/flag.jpg src/flag.jpg
+
+# Generate the player-facing source drop under ./dist
+#   - excludes tests/ and solve/
+#   - strips Python comments (docstrings kept) and #R# / --R# / //R# marker lines
+#   - swaps in Dockerfile.dist (self-buildable: no `COPY tests/`)
+#   - stages the DECOY flag image as dist/flag.jpg
+dist:
+    python3 scripts/make_dist.py
+
+# Regenerate ./dist and build the PRODUCTION image from it (context = dist/),
+# overlaying the REAL flag image so the backend serves the true flag.
+dist-build: dist
+    cp assets/flag.jpg dist/flag.jpg
+    podman build -t {{image}} -f dist/Dockerfile dist
+
+# Regenerate ./dist, build from it (real flag baked), and launch a fresh
+# instance (one per team).
+dist-run: dist-build stop
+    podman run -d --name {{name}} \
+        -p {{HTTPS_PORT}}:443 \
+        {{image}}
+    @echo "launched '{{name}}' from ./dist. follow startup: just wait"
+
+# Build the challenge image (real flag baked from assets/)
+build: _stage-flag-src
+    podman build -t {{image}} -f {{dockerfile}} {{context}}
+
+# Rebuild from scratch (no layer cache)
+rebuild: _stage-flag-src
+    podman build --no-cache -t {{image}} -f {{dockerfile}} {{context}}
+
+# Launch a fresh disposable instance (detached). One instance per team.
+run: stop
+    podman run -d --name {{name}} \
+        -p {{HTTPS_PORT}}:443 \
+        {{image}}
+    @echo ""
+    @echo "launched '{{name}}'. First boot takes ~2-3 min (Keycloak + provisioning)."
+    @echo "  follow startup : just wait   (or: just logs)"
+    @echo "  prove it works : just solve"
+    @echo ""
+    @echo "host browser access (optional): add to /etc/hosts"
+    @echo "    127.0.0.1  app.ctf.quack flag.ctf.quack"
+    @echo "  then open https://app.ctf.quack:{{HTTPS_PORT}}/  (trust Caddy's internal CA;"
+    @echo "  a full host-side flag solve wants real :443 -> sudo just HTTPS_PORT=443 run)"
+
+# Block until every supervised service is RUNNING (or time out)
+wait:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    echo "waiting for services to come up (Keycloak import is the slow part)..."
+    for i in $(seq 1 90); do
+        if podman exec {{name}} supervisorctl -c /opt/challenge/supervisord.conf status 2>/dev/null \
+            | grep -qE 'quackrates_driver +RUNNING'; then
+            if ! podman exec {{name}} supervisorctl -c /opt/challenge/supervisord.conf status 2>/dev/null \
+                | grep -vqE 'RUNNING'; then
+                echo "all services RUNNING."
+                podman exec {{name}} supervisorctl -c /opt/challenge/supervisord.conf status
+                exit 0
+            fi
+        fi
+        sleep 2
+    done
+    echo "timed out waiting; current status:"
+    podman exec {{name}} supervisorctl -c /opt/challenge/supervisord.conf status || true
+    exit 1
+
+# Supervisor status of all in-container services
+status:
+    podman exec {{name}} supervisorctl -c /opt/challenge/supervisord.conf status
+
+# Follow container logs
+logs:
+    podman logs -f {{name}}
+
+# Run the player-facing full-chain exploit (exploit.py) from the HOST against
+# the running instance, exactly like a team would, host reached from the container
+# at host.docker.internal:1337. Saves the recovered flag image to flag.jpg.
+# Required deps from requirements.txt. COLLECTOR defaults to
+# https://host.docker.internal:1337; extra ARGS are forwarded to exploit.py.
+solve COLLECTOR="https://host.docker.internal:1337" *ARGS:
+    python3 exploit.py 127.0.0.1:{{HTTPS_PORT}} {{COLLECTOR}} \
+        {{ARGS}}
+
+# Run the negative-control integration tests inside the container
+test:
+    podman exec {{name}} bash -lc '/opt/venv/bin/pip install -q pytest 2>/dev/null; \
+        cd /opt/challenge && APP_BASE=https://app.ctf.quack FLAG_BASE=https://flag.ctf.quack \
+        /opt/venv/bin/python -m pytest tests/test_integration.py -v'
+
+# Run the happy-path smoke tests inside the container (green baseline)
+smoke:
+    podman exec {{name}} bash -lc '/opt/venv/bin/pip install -q pytest 2>/dev/null; \
+        cd /opt/challenge && APP_BASE=https://app.ctf.quack FLAG_BASE=https://flag.ctf.quack \
+        /opt/venv/bin/python -m pytest tests/test_smoke.py -v'
+
+# Open a shell in the running container
+shell:
+    podman exec -it {{name}} bash
+
+# Stop and remove the running instance (no-op if absent)
+stop:
+    -podman rm -f {{name}} 2>/dev/null
+
+# Remove the instance and the image
+clean: stop
+    -podman rmi {{image}} 2>/dev/null

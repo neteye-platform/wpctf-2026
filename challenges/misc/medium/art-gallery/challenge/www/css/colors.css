@@ -1,0 +1,23 @@
+:root {
+  /* Core palette extracted from the WP CTF website theme. */
+  --color-background: #0f0f0f;
+  --color-terminal-text: #ff2ba1;
+  --color-terminal-text-muted: rgb(255 43 161 / 80%);
+  --color-terminal-bg: #ff2ba1;
+  --color-terminal-glow: #ffd865;
+  --color-terminal-section: #6164b1;
+  --color-terminal-main: #ffffff;
+  --color-terminal-secondary: #ff2ba1;
+  --color-terminal-accent: #ff2989;
+  --color-section-bg: #2d1924;
+  --color-lowcontrast-grey: #464646;
+
+  /* Colours used by the robot artwork and dialog states. */
+  --color-cyan: #32c5ff;
+  --color-dialog-cyan: #7edaff;
+  --color-yellow: #fcff9d;
+  --color-orange: #ffb66e;
+  --color-coral: #ff7958;
+  --color-black: #000000;
+  --color-white: #ffffff;
+}

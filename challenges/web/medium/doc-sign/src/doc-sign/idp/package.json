@@ -1,0 +1,22 @@
+{
+  "name": "doc-sign-idp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal OAuth 2.0 authorization server (authorization code + PKCE) for doc-sign.",
+  "engines": { "node": ">=26" },
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "dev": "tsx watch src/server.ts"
+  },
+  "dependencies": {
+    "express": "5.2.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^26.6.3",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

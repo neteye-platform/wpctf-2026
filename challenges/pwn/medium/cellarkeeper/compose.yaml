@@ -1,0 +1,12 @@
+services:
+  cellarkeeper:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: wpctf2026-challenges:cellarkeeper
+    container_name: cellarkeeper
+    ports:
+      - "1337:1337"   # the cellar ledger menu over TCP
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true

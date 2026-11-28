@@ -1,0 +1,22 @@
+{
+  "name": "doc-sign-hr-bot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HR bot: signs every unsigned document on a fixed interval.",
+  "engines": { "node": ">=26" },
+  "main": "dist/bot.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/bot.js",
+    "dev": "tsx watch src/bot.ts"
+  },
+  "dependencies": {
+    "better-sqlite3": "13.0.3"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^26.6.3",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

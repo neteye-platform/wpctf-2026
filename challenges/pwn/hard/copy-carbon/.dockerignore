@@ -1,0 +1,3 @@
+# Dockerfile.build only needs the source
+*
+!src/

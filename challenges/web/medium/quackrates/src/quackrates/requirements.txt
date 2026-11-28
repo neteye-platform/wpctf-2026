@@ -1,0 +1,20 @@
+#R# quackrates — Python dependencies
+#R# NOTE: playwright==1.50.0 is ALREADY installed in the image (matches the
+#R# /ms-playwright browser build). Do not repin it here unless the browser
+#R# install in the Containerfile is updated to match.
+#R# TODO(Phase-4 quackrates lane): replace this stub with pinned requirements
+#R# (expected at minimum: fastapi, uvicorn[standard], httpx, psycopg,
+#R# a JOSE/cryptography stack for minting DPoP proofs).
+#R#
+#R# Phase-3 additions (provisioning; shared with the later driver/backend lane):
+cryptography>=42
+httpx>=0.27
+pyjwt[crypto]>=2.9
+
+#R# Phase-4 additions (desk backend + Playwright driver):
+#R# backend.py = FastAPI page//feed served by uvicorn on 8003; /feed reads
+#R# shared.rate_annotations through psycopg. playwright itself is preinstalled
+#R# in the image (see Containerfile) — deliberately NOT pinned here.
+fastapi>=0.115
+uvicorn[standard]>=0.30
+psycopg[binary]>=3.2

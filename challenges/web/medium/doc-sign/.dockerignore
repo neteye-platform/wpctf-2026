@@ -1,0 +1,11 @@
+# Keep host-built artifacts out of the build context -- node_modules in
+# particular may contain native addons (better-sqlite3) compiled for the
+# host's Node, not node:22-alpine; every stage installs its own. Globs are
+# depth-agnostic so this still applies once src/sign-doc-app/ exists too.
+**/node_modules/
+**/dist/
+**/data/
+**/init.final.sql
+**/*.db
+.git/
+DESIGN.md

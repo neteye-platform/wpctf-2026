@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="WP CTF 2026 asset and styling example">
+    <title>{{ title|default('WPCTF winners') }}</title>
+    <link rel="icon" href="image/icons/flag.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/colors.css">
+    <link rel="stylesheet" href="css/glitch.css">
+    <link rel="stylesheet" href="css/base.css">
+    <style>
+        .chain-summary,
+        .chain-entry {
+            margin-top: 1.5rem;
+        }
+
+        .chain-entry {
+            padding: 1rem 1.25rem;
+            border: 1px solid rgb(255 43 161 / 45%);
+            background: rgb(15 15 15 / 70%);
+        }
+
+        .chain-entry h3 {
+            margin: 0 0 1rem;
+            color: var(--color-terminal-main);
+            font-family: 'W95FA', 'W95Font', monospace;
+            font-weight: 400;
+        }
+
+        .chain-fields {
+            display: grid;
+            grid-template-columns: minmax(8rem, 0.25fr) minmax(0, 1fr);
+            gap: 0.5rem 1rem;
+            margin: 0;
+        }
+
+        .chain-fields dt {
+            color: var(--color-terminal-secondary);
+        }
+
+        .chain-fields dd {
+            min-width: 0;
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+
+        code,
+        textarea {
+            font-family: 'IBM VGA', monospace;
+        }
+
+        .copyable {
+            user-select: all;
+            overflow-wrap: anywhere;
+        }
+
+        .status-ok {
+            color: var(--color-glow, #fcff9d);
+        }
+
+        form label {
+            display: block;
+            margin-top: 0.75rem;
+            color: var(--color-terminal-main);
+        }
+
+        textarea {
+            display: block;
+            width: 100%;
+            margin: 0.35rem 0 0.75rem;
+            padding: 0.75rem;
+            border: 1px solid rgb(255 43 161 / 45%);
+            border-radius: 0;
+            background: var(--color-background);
+            color: var(--color-terminal-main);
+            font-size: 0.8rem;
+            resize: vertical;
+        }
+
+        textarea:focus {
+            outline: 2px solid var(--color-terminal-glow);
+            outline-offset: 2px;
+        }
+
+        section {
+            margin-top: 5rem;
+        }
+    </style>
+  </head>
+  <body>
+    <div class="screen-effect screen-effect--one" aria-hidden="true"></div>
+    <div class="screen-effect screen-effect--two" aria-hidden="true"></div>
+
+    <main class="container crt">
+      <header>
+        <a href="{{ home_url|default('/') }}" aria-label="WP CTF home">
+          <img src="image/icons/logo-2026.svg" alt="WP CTF 2026" width="62" height="47">
+        </a>
+        <p>play. pwn. peak.</p>
+      </header>
+
+      <section aria-labelledby="hero-title">
+        <h1 id="hero-title" class="heading" data-content="{{ page_title|default('WPCTF winners') }}">{{ page_title|default('WPCTF winners') }}</h1>
+        <p>{{ introduction|default('The WP capture the flag is back for another thrilling round.') }}</p>
+        <div class="terminal-panel">
+          <img src="image/icons/flag.svg" alt="" width="12" height="20">
+          {% if flag %}2026 link accepted — flag unlocked. {% else %}Add a valid signed 2026 winner link to unlock the flag.{% endif %}
+        </div>
+      </section>
+
+      {% if flag %}
+      <section aria-labelledby="flag-title">
+        <h2 id="flag-title" class="heading" data-content="Flag">Flag</h2>
+        <div class="terminal-panel"><code>{{ flag }}</code></div>
+      </section>
+      {% endif %}
+
+      <section id="winners" aria-labelledby="winners-title">
+        <h2 id="winners-title" class="heading" data-content="Winners">Winners</h2>
+        <div class="terminal-panel">
+          <dl class="chain-fields">
+            {% for winner in winners %}
+            <dt>{{ winner.year }}</dt>
+            <dd>
+              {{ winner.name }} ·
+              {% if winner.inserted %}
+              <span class="status-ok">INSERTED</span>
+              {% else %}
+              <span>NOT INSERTED</span>
+              {% endif %}
+            </dd>
+            {% endfor %}
+          </dl>
+        </div>
+      </section>
+
+      <section id="chain" aria-labelledby="chain-title">
+        <h2 id="chain-title" class="heading" data-content="Blockchain">Blockchain</h2>
+        <div class="terminal-panel chain-summary">
+          <p><strong>Status:</strong> <span class="status-ok">ONLINE</span></p>
+          <p><strong>Entries:</strong> {{ chain_entries|length }}</p>
+          <p><strong>Combined verification key:</strong><br><code class="copyable">{{ verification_key }}</code></p>
+          {% if current_tip %}
+          <p><strong>Current tip:</strong> entry {{ current_tip.index }} · <code class="copyable">{{ current_tip.block_hash }}</code></p>
+          {% endif %}
+        </div>
+
+        {% for entry in chain_entries %}
+        <article class="chain-entry" aria-labelledby="entry-{{ entry.index }}">
+          <h3 id="entry-{{ entry.index }}">Entry {{ entry.index }}{% if entry.is_genesis %} · genesis{% endif %}</h3>
+          <dl class="chain-fields">
+            <dt>Block hash</dt><dd><code class="copyable">{{ entry.block_hash }}</code></dd>
+            <dt>Previous hash</dt><dd><code class="copyable">{{ entry.block.previous_hash }}</code></dd>
+            <dt>Payload</dt><dd><code class="copyable">{{ entry.block.payload }}</code></dd>
+            {% if entry.signature %}
+            <dt>Challenge</dt><dd><code class="copyable">{{ entry.signature.c }}</code></dd>
+            <dt>Signature</dt><dd><code class="copyable">{{ entry.signature.z }}</code></dd>
+            <dt>Verification</dt><dd>{% if entry.valid %}<span class="status-ok">VALID</span>{% else %}<span>INVALID</span>{% endif %}</dd>
+            {% else %}
+            <dt>Signature</dt><dd>Trusted genesis entry</dd>
+            {% endif %}
+          </dl>
+        </article>
+        {% else %}
+        <div class="terminal-panel">The chain is empty.</div>
+        {% endfor %}
+      </section>
+
+      <section id="submit" aria-labelledby="submit-title">
+        <h2 id="submit-title" class="heading" data-content="Submit">Submit</h2>
+        <p>Paste a signed link produced by the challenge client or your own implementation.</p>
+        <form id="link-form" class="terminal-panel">
+          <label for="block-json">Block JSON</label>
+          <textarea id="block-json" name="block" rows="5" placeholder='{"previous_hash":"...","payload":"{\"winner\":\"team\",\"year\":2026}"}' required></textarea>
+          <label for="signature-json">Signature JSON</label>
+          <textarea id="signature-json" name="signature" rows="4" placeholder='{"c":"...","z":"..."}' required></textarea>
+          <button class="primary" type="submit">Append signed link</button>
+          <p id="submit-result" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <footer>
+        <a class="button button-secondary" href="#hero-title">Back to top</a>
+      </footer>
+    </main>
+    <script>
+      (() => {
+        const form = document.getElementById('link-form');
+        const result = document.getElementById('submit-result');
+        if (!form) return;
+        form.addEventListener('submit', async (event) => {
+          event.preventDefault();
+          result.textContent = 'Submitting…';
+          try {
+            const block = JSON.parse(document.getElementById('block-json').value);
+            const signature = JSON.parse(document.getElementById('signature-json').value);
+            const response = await fetch('/api/append', {
+              method: 'POST',
+              headers: {'Content-Type': 'application/json'},
+              body: JSON.stringify({block, signature})
+            });
+            const body = await response.json();
+            if (!response.ok || !body.accepted) throw new Error(body.error || 'link rejected');
+            result.textContent = 'Link accepted. Reloading the live chain…';
+            window.location.reload();
+          } catch (error) {
+            result.textContent = `Error: ${error.message}`;
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

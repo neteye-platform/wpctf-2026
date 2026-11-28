@@ -1,0 +1,19 @@
+# Files excluded from reading-room.zip (one pattern per line, # = comment).
+# The zip is the player-facing source distribution: it ships src/ only.
+
+flag.txt
+exploit.py
+README.md
+walkthrough.md
+build.sh
+front/
+supervisor/
+.dockerignore
+Dockerfile
+docker-compose.yaml
+.zipignore
+*.zip
+.git
+__pycache__
+*.pyc
+node_modules
