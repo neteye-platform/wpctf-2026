@@ -1,0 +1,85 @@
+"""Shared cryptographic primitives for the Sharing Is Caring challenge.
+
+The package deliberately contains only curve and encoding primitives.  The
+challenge protocol, persistence, and HTTP services belong in separate layers.
+"""
+
+from .secp256k1 import (
+    FIELD_PRIME,
+    GENERATOR,
+    GENERATOR_ORDER,
+    Point,
+    add_points,
+    combine_public_keys,
+    derive_public_key,
+    encode_point,
+    encode_scalar,
+    identity,
+    invert_point,
+    is_identity,
+    multiply_point,
+    parse_point,
+    parse_scalar,
+    reduce_scalar,
+)
+from .serialization import (
+    Block,
+    Signature,
+    block_hash,
+    challenge_hash,
+    parse_signature,
+    serialize_api_object,
+    serialize_block,
+    serialize_challenge_input,
+    serialize_signature,
+)
+from .signing import (
+    combine_responses,
+    combined_public_key,
+    nonce_commitment,
+    partial_response,
+    public_key_share,
+    serialized_signature_is_valid,
+    signing_challenge,
+    verify_signature,
+)
+from .winners import WinnerLink, parse_winner_payload, winner_payload
+
+__all__ = [
+    "FIELD_PRIME",
+    "GENERATOR",
+    "GENERATOR_ORDER",
+    "Block",
+    "Point",
+    "Signature",
+    "WinnerLink",
+    "add_points",
+    "block_hash",
+    "challenge_hash",
+    "combine_public_keys",
+    "combine_responses",
+    "combined_public_key",
+    "derive_public_key",
+    "encode_point",
+    "encode_scalar",
+    "identity",
+    "invert_point",
+    "is_identity",
+    "multiply_point",
+    "nonce_commitment",
+    "parse_point",
+    "parse_scalar",
+    "parse_signature",
+    "parse_winner_payload",
+    "partial_response",
+    "public_key_share",
+    "reduce_scalar",
+    "serialize_api_object",
+    "serialize_block",
+    "serialize_challenge_input",
+    "serialize_signature",
+    "serialized_signature_is_valid",
+    "signing_challenge",
+    "verify_signature",
+    "winner_payload",
+]

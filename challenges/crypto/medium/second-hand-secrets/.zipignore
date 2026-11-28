@@ -1,0 +1,22 @@
+# Organizer-only material: never publish it in the player attachment.
+.zipignore
+.gitignore
+PLAN.md
+README.md
+build.sh
+generate_pcap.sh
+flag.txt
+src/
+exploit.py
+walkthrough.md
+compose.yaml
+Dockerfile
+Dockerfile.capture
+requirements.txt
+tests/
+capture-output/
+node_modules/
+__pycache__/
+*.pyc
+*.pcapng.tmp
+*.zip

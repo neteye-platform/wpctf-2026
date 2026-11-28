@@ -1,0 +1,7 @@
+#R# resource_server — Python dependencies (frozen contract §"Resource server config")
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pyjwt[crypto]>=2.9
+cryptography>=42
+httpx>=0.27
+pillow>=10

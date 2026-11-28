@@ -1,0 +1,33 @@
+# Configuration for the "It's just appearance" challenge.
+#
+# Everything a build should ever need to change lives here: the cipher
+# key/alphabet, the message template, the decoy passphrase, and the
+# source/output image paths. Edit this file and re-run `./build.sh`.
+
+[cipher]
+algorithm = "vigenere"  # registry key -- see CIPHERS in cipher.py
+key       = "bhebd"
+alphabet  = "alnum"      # single alphabet, used for the whole message: 36
+                         # symbols (a-z0-9), case-insensitive for lookup with
+                         # input case preserved on output -- a letter can
+                         # shift into a digit (or vice versa), and the
+                         # shipped key keeps the WPCTF{...} prefix on letters.
+
+[message]
+# {flag} is substituted with flag.txt verbatim. The leading sentence doubles
+# as the known-plaintext crib that lets players recover the key -- keep it
+# word-for-word identical to decoy.comment_template. Keep the sentence
+# lowercase; only the {flag} substitution carries uppercase.
+template = "the flag for this challenge is {flag}"
+
+[decoy]
+# Written in cleartext into the delivered JPEG, as a COM marker.
+passphrase        = "{4_v3ry_34sy_ch4ll3ng3}"
+comment_template  = "the flag for this challenge is {passphrase}"
+
+[image]
+source = "source.jpg"
+
+[output]
+artifact     = "its-just-appearance.jpg"
+payload_name = "message.txt"

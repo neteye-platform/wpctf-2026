@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title|default('WP CTF 2026') }}</title>
+    <link rel="icon" href="image/icons/flag.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/colors.css">
+    <link rel="stylesheet" href="css/glitch.css">
+    <link rel="stylesheet" href="css/base.css">
+  </head>
+  <body>
+    <div class="screen-effect screen-effect--one" aria-hidden="true"></div>
+    <div class="screen-effect screen-effect--two" aria-hidden="true"></div>
+
+    <main class="container crt">
+      <header>
+        <a href="{{ home_url|default('/') }}" aria-label="WP CTF home">
+          <img src="image/icons/logo-2026.svg" alt="WP CTF 2026" width="62" height="47">
+        </a>
+        <p>play. pwn. peak.</p>
+      </header>
+
+      <section aria-labelledby="hero-title">
+        <h1 id="hero-title" class="heading" data-content="WP CTF 2026">WP CTF 2026</h1>
+        <p>{{ introduction|default('The WP capture the flag is back for another thrilling round.') }}</p>
+        <p>
+          <a class="button button-primary">Primary Button</a>
+          <a class="button button-secondary">Secondary Button</a>
+        </p>
+      </section>
+
+      <section aria-labelledby="terminal-title">
+        <h2 id="terminal-title" class="heading" data-content="Terminal">Terminal</h2>
+        <div class="terminal-panel">
+          <img src="image/icons/flag.svg" alt="" width="12" height="20">
+          $ wpctf --edition 2026 -h<br>
+          Presented by: Würth IT Italy<br>
+          Location: NOI Techpark in Bolzano<br>
+          Date: Sat Nov 28 08:00:00 AM CET 2026
+        </div>
+      </section>
+
+      <section id="assets" aria-labelledby="asset-title">
+        <h2 id="asset-title">Interface assets</h2>
+        <div class="asset-strip">
+          <img src="image/icons/ico-plus.svg" alt="Plus icon" width="40" height="40">
+          <img src="image/icons/chequered.svg" alt="Chequered loading pattern" width="32" height="20">
+          <img src="image/icons/logo-2026.svg" alt="WP CTF logo" width="62" height="47">
+        </div>
+      </section>
+
+      <footer>
+        <a class="button button-secondary" href="#hero-title">Back to top</a>
+      </footer>
+    </main>
+  </body>
+</html>

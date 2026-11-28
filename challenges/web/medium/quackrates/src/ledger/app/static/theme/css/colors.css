@@ -1,0 +1,21 @@
+:root {
+  
+  --color-background: #12121a;
+  --color-terminal-text: #e713ff;
+  --color-terminal-text-muted: rgb(231 19 255 / 80%);
+  --color-terminal-bg: #e713ff;
+  --color-terminal-glow: #ffd865;
+  --color-terminal-section: #6164b1;
+  --color-terminal-main: #ffffff;
+  --color-terminal-secondary: #b45cff;
+  --color-lowcontrast-grey: #464646;
+
+  
+  --color-cyan: #32c5ff;
+  --color-dialog-cyan: #7edaff;
+  --color-yellow: #fcff9d;
+  --color-orange: #ffb66e;
+  --color-coral: #ff7958;
+  --color-black: #000000;
+  --color-white: #ffffff;
+}

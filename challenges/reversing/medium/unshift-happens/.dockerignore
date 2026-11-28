@@ -1,0 +1,5 @@
+# keep the build context minimal: only source, generator and flag are needed
+*
+!src/
+!tools/
+!flag.txt

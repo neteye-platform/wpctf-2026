@@ -1,0 +1,30 @@
+services:
+  config-confidential:
+    build:
+      context: .
+      args:
+        CORPUS_SEED: "${CORPUS_SEED:-20260811}"
+        VISITOR_PASSWORD: "${VISITOR_PASSWORD:-Sr7-Field.Access!24}"
+    image: wpctf/config-confidential:latest
+    container_name: config-confidential
+    ports:
+      - "8443:8443"   # the station web interface
+      - "8080:8080"   # 308 redirect to 8443, as on a real unit
+    environment:
+      FLAG: "${FLAG:?set FLAG in .env before deploying}"
+      VISITOR_PASSWORD: "${VISITOR_PASSWORD:-Sr7-Field.Access!24}"
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETUID
+      - SETGID
+    pids_limit: 512
+    mem_limit: 768m
+    tmpfs:
+      - /tmp:size=16m,mode=1777

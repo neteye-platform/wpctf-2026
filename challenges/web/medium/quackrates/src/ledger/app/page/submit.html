@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Submit a settlement · QuackBank Ledger</title>
+  <link rel="icon" href="/bank/static/theme/icons/duck-coin.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/bank/static/theme/css/base.css">
+  <link rel="stylesheet" href="/bank/static/portal.css">
+  <script src="/bank/static/portal.js" defer></script>
+</head>
+<body data-page="submit">
+  <div class="screen-effect screen-effect--one" aria-hidden="true"></div>
+  <div class="screen-effect screen-effect--two" aria-hidden="true"></div>
+  <div class="govbar"><span><img src="/bank/static/theme/icons/flag.svg" alt="">WP CTF 2026</span><span>Play · Pwn · Peak</span></div>
+  <div class="container crt">
+  <header class="masthead">
+    <a class="brand" href="/bank" aria-label="QuackBank Ledger Portal home"><span class="crest" aria-hidden="true"><img src="/bank/static/theme/icons/duck-coin.svg" alt=""></span><span class="brand-copy"><strong>QuackBank</strong><small>Ledger Portal <i>Est. 1873</i></small></span></a>
+    <div class="masthead-mark"><span>QUACKBANK · EST. 1873</span><span>NOTHING TO HIDE</span></div>
+  </header>
+  <nav class="primary-nav" aria-label="Main navigation"><a href="/bank">Portal</a><a href="/bank/accounts">Accounts</a><a href="/bank/transactions">Transactions</a><a href="/bank/settlements">Settlements</a><a href="/bank/receipt">Receipt</a><a href="/bank/submit" class="active" aria-current="page">Submit</a><a href="/bank/docs">Docs</a><a href="/status">Status</a><a href="/bank/about">About</a></nav>
+  <main class="page-shell">
+    <div class="page-heading"><div><p class="eyebrow">SETTLEMENT SERVICES · INTAKE</p><h1 class="heading" data-content="Submit a settlement">Submit a settlement</h1><p class="lede">Upload a settlement file for processing. A receipt will be issued when the file has been received.</p></div><span class="folio">FORM C<br>FILE INTAKE</span></div>
+    <div class="submit-grid">
+      <section class="form-panel"><div class="panel-heading"><span class="step-mark">01</span><div><p class="eyebrow">NEW INSTRUCTION</p><h2>Settlement file</h2></div></div><form id="settlement-form" class="upload-form"><label class="file-drop" for="settlement-file"><span class="upload-icon" aria-hidden="true">↑</span><strong>Select a settlement file</strong><span>Choose a UTF-8 text file from your device.</span><input id="settlement-file" name="file" type="file" required></label><p id="file-name" class="file-name">No file selected</p><button class="button button-green" type="submit">Send for processing <span aria-hidden="true">→</span></button><p class="fine-print">Submission is unauthenticated. Please review the file before sending.</p></form><div id="submit-result" class="result-panel" role="status" hidden></div></section>
+      <aside class="sample-panel"><p class="eyebrow">FILE REFERENCE</p><h2>Example structure</h2><p class="muted">A short example from the settlement format notes.</p><pre id="settlement-sample" class="sample-code">Loading example…</pre><a class="text-link" href="/bank/docs">Read settlement format notes <span aria-hidden="true">→</span></a></aside>
+    </div>
+  </main>
+  <footer class="site-footer"><span>QuackBank Ledger · Est. 1873</span><span>Nothing to hide · Records maintained with care</span><img src="/bank/static/theme/icons/chequered.svg" alt="" width="32" height="20"></footer>
+</div>
+</body>
+</html>

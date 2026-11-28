@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transactions · QuackBank Ledger</title>
+  <link rel="icon" href="/bank/static/theme/icons/duck-coin.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/bank/static/theme/css/base.css">
+  <link rel="stylesheet" href="/bank/static/portal.css">
+  <script src="/bank/static/portal.js" defer></script>
+</head>
+<body data-page="transactions">
+  <div class="screen-effect screen-effect--one" aria-hidden="true"></div>
+  <div class="screen-effect screen-effect--two" aria-hidden="true"></div>
+  <div class="govbar"><span><img src="/bank/static/theme/icons/flag.svg" alt="">WP CTF 2026</span><span>Play · Pwn · Peak</span></div>
+  <div class="container crt">
+  <header class="masthead">
+    <a class="brand" href="/bank" aria-label="QuackBank Ledger Portal home"><span class="crest" aria-hidden="true"><img src="/bank/static/theme/icons/duck-coin.svg" alt=""></span><span class="brand-copy"><strong>QuackBank</strong><small>Ledger Portal <i>Est. 1873</i></small></span></a>
+    <div class="masthead-mark"><span>QUACKBANK · EST. 1873</span><span>NOTHING TO HIDE</span></div>
+  </header>
+  <nav class="primary-nav" aria-label="Main navigation"><a href="/bank">Portal</a><a href="/bank/accounts">Accounts</a><a href="/bank/transactions" class="active" aria-current="page">Transactions</a><a href="/bank/settlements">Settlements</a><a href="/bank/receipt">Receipt</a><a href="/bank/submit">Submit</a><a href="/bank/docs">Docs</a><a href="/status">Status</a><a href="/bank/about">About</a></nav>
+  <main class="page-shell">
+    <div class="page-heading"><div><p class="eyebrow">MOVEMENT REGISTER · PUBLIC RECORD</p><h1 class="heading" data-content="Transactions">Transactions</h1><p class="lede">Review posted movements by account, or search the public transaction register.</p></div><span class="folio">REGISTER B<br>MOVEMENT BOOK</span></div>
+    <section class="search-panel" aria-labelledby="search-title"><div class="search-panel-top"><div><p class="eyebrow">LEDGER LOOKUP</p><h2 id="search-title">Search transaction records</h2></div><span class="search-index">QB / FIND</span></div><form id="search-form" class="search-form"><label>Account identifier<input name="account" type="text" autocomplete="off" placeholder="e.g. account number"></label><label>Memo contains<input name="q" type="search" autocomplete="off" placeholder="Enter a reference or description"></label><label>Currency<select name="currency"><option value="">Any currency</option></select></label><button class="button button-green" type="submit">Search records <span aria-hidden="true">→</span></button></form><p class="search-note">Searches the public movement register. Results are limited to the most recent records returned by the service.</p></section>
+    <section class="account-browser"><div class="browser-heading"><div><p class="eyebrow">ACCOUNT VIEW</p><h2>Browse by account</h2></div><label class="select-label">Choose an account<select id="transaction-account"><option value="">Select an account</option></select></label></div><p id="transactions-message" class="inline-message" role="status">Choose an account or run a search.</p></section>
+    <div class="table-frame"><table class="transaction-table"><thead><tr><th scope="col">Posted</th><th scope="col">Debit</th><th scope="col">Credit</th><th scope="col" class="numeric">Amount</th><th scope="col">Currency</th><th scope="col">Memo</th><th scope="col" class="numeric">Settlement</th></tr></thead><tbody id="transactions-body"></tbody></table></div>
+    <div class="below-table"><span>PUBLIC MOVEMENT RECORD</span><span id="transactions-count">No records loaded</span></div>
+  </main>
+  <footer class="site-footer"><span>QuackBank Ledger · Est. 1873</span><span>Nothing to hide · Records maintained with care</span><img src="/bank/static/theme/icons/chequered.svg" alt="" width="32" height="20"></footer>
+</div>
+</body>
+</html>

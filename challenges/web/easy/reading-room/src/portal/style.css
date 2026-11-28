@@ -1,0 +1,454 @@
+/* ==========================================================================
+   Würth Protection Agency portal — WP CTF 2026 supplement
+   Load AFTER /assets/css/base.css (which imports colors.css + glitch.css
+   and provides VT323 / Sysfont / W95FA / W95Font / IBM VGA via @font-face).
+   Only challenge-specific rules live here: govbar, masthead, nav tabs,
+   hero, cards, records table, badges, pills, pager, forms, notice, footer.
+   ========================================================================== */
+
+/* ---- federal strip -------------------------------------------------- */
+.govbar {
+  padding: 4px 18px;
+  border-bottom: 1px solid rgb(255 43 161 / 30%);
+  background: #0a0a0a;
+  color: var(--color-terminal-section);
+  font-family: 'IBM VGA', 'VT323', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+/* ---- masthead -------------------------------------------------------- */
+.masthead {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem 0 1rem;
+  border-bottom: 2px solid var(--color-terminal-text);
+  background:
+    url('/assets/image/icons/chequered.svg') right 0 top 0 / 64px 40px no-repeat,
+    rgb(255 43 161 / 8%);
+  box-shadow: 0 2px 24px rgb(255 43 161 / 35%);
+}
+
+.masthead .site-logo img {
+  display: block;
+  filter: drop-shadow(0 0 6px rgb(255 43 161 / 60%));
+}
+
+.masthead .seal {
+  flex: 0 0 auto;
+  display: flex;
+  width: 78px;
+  height: 78px;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--color-terminal-glow);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 216 101 / 12%) 0 55%, transparent 70%);
+  box-shadow:
+    inset 0 0 0 3px var(--color-background),
+    inset 0 0 0 4px var(--color-terminal-section),
+    0 0 18px rgb(255 216 101 / 35%);
+  color: var(--color-terminal-main);
+  font-size: 1.75rem;
+  letter-spacing: 2px;
+  text-shadow: 0 0 4px var(--color-terminal-text), 0 0 20px rgb(255 43 161 / 50%);
+}
+
+.masthead .agency h1 {
+  font-size: clamp(1.4rem, 4vw, 2.6rem);
+  letter-spacing: 1px;
+}
+
+.masthead .agency-sub {
+  color: var(--color-terminal-secondary);
+  font-family: 'IBM VGA', 'VT323', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+}
+
+.masthead .motto {
+  margin-left: auto;
+  color: var(--color-terminal-section);
+  font-family: 'IBM VGA', 'VT323', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+}
+
+/* ---- nav tabs --------------------------------------------------------- */
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid rgb(255 43 161 / 30%);
+  background: #0a0a0a;
+}
+
+nav a {
+  display: block;
+  padding: 8px 18px;
+  color: var(--color-terminal-main);
+  font-family: 'IBM VGA', 'VT323', monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  border-bottom: 3px solid transparent;
+}
+
+nav a:hover,
+nav a:focus-visible,
+nav a.curtab {
+  color: var(--color-terminal-text);
+  border-bottom-color: var(--color-terminal-text);
+  text-shadow: 0 0 2px rgb(255 43 161 / 50%), 0 0 10px rgb(255 43 161 / 20%);
+}
+
+/* ---- page headings ---------------------------------------------------- */
+main > h2 {
+  font-size: clamp(1.8rem, 5vw, 3.25rem);
+  margin-bottom: 0.75rem;
+}
+
+h3.sect {
+  margin: 1.75rem 0 0.6rem;
+  color: var(--color-terminal-main);
+  font-family: 'IBM VGA', 'VT323', monospace;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-shadow: 0 0 2px rgb(255 43 161 / 50%), 0 0 10px rgb(255 43 161 / 20%);
+}
+
+h3.sect::before {
+  content: url('/assets/image/icons/ico-plus.svg');
+  display: inline-block;
+  margin-right: 0.6rem;
+  line-height: 0;
+}
+
+/* ---- hero (index) ------------------------------------------------------ */
+.hero {
+  position: relative;
+  margin-bottom: 1.75rem;
+  padding: 1.5rem 1.5rem 1.75rem;
+  border: 1px solid rgb(255 43 161 / 30%);
+  background:
+    linear-gradient(rgb(15 15 15 / 92%), rgb(15 15 15 / 92%)),
+    url('/assets/image/bg-dirty2.png') center / cover no-repeat;
+  box-shadow: inset 0 0 60px rgb(255 41 137 / 10%);
+}
+
+.hero h2 {
+  font-size: clamp(1.6rem, 4.5vw, 3rem);
+  text-shadow: 0 0 4px var(--color-terminal-text), 0 0 20px rgb(255 43 161 / 50%);
+}
+
+.mini-terminal {
+  max-width: 640px;
+  margin-top: 1.25rem;
+  font-size: 1.2rem;
+  line-height: 1.25;
+  white-space: pre-wrap;
+}
+
+/* ---- forms / inputs ----------------------------------------------------- */
+input,
+select {
+  min-height: 2.5rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid rgb(255 43 161 / 30%);
+  border-radius: 0;
+  appearance: none;
+  background: #0a0a0a;
+  color: var(--color-terminal-text);
+  font-family: 'IBM VGA', 'VT323', monospace;
+  font-size: 0.8rem;
+  text-shadow: 0 0 2px rgb(255 43 161 / 50%);
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid var(--color-terminal-glow);
+  outline-offset: 2px;
+  border-color: var(--color-terminal-text);
+}
+
+input::placeholder {
+  color: var(--color-lowcontrast-grey);
+  text-shadow: none;
+}
+
+select {
+  background: #0a0a0a url('/assets/image/icons/ico-plus.svg') right 0.6rem center / 10px 10px no-repeat;
+}
+
+.search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 1rem;
+}
+
+.search input {
+  flex: 1 1 20rem;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0.9rem 0 1.1rem;
+}
+
+.filters input {
+  flex: 1 1 18rem;
+}
+
+/* ---- cards / pills ------------------------------------------------------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+}
+
+.card {
+  padding: 14px 16px;
+  border: 1px solid rgb(255 41 137 / 30%);
+  background: rgb(255 41 137 / 10%);
+  box-shadow: inset 0 0 60px rgb(255 41 137 / 10%);
+}
+
+.card h4 {
+  margin: 0 0 6px;
+  color: var(--color-terminal-main);
+  font-family: 'W95FA', 'W95Font', monospace;
+  font-size: 1.35rem;
+  font-weight: 400;
+  text-shadow: 0 0 2px rgb(255 43 161 / 50%), 0 0 10px rgb(255 43 161 / 20%);
+}
+
+.card p {
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+}
+
+.pill {
+  display: inline-block;
+  padding: 0 10px;
+  border: 1px solid currentColor;
+  font-family: 'IBM VGA', 'VT323', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+}
+
+.pill.ok { color: var(--color-terminal-glow); }
+.pill.watch { color: var(--color-cyan); }
+.pill.off { color: var(--color-lowcontrast-grey); }
+
+/* ---- records table -------------------------------------------------------- */
+.tblwrap { overflow-x: auto; }
+
+.tbl { width: 100%; border-collapse: collapse; }
+
+.tbl th {
+  padding: 6px 10px;
+  border-bottom: 2px solid rgb(255 43 161 / 30%);
+  color: var(--color-terminal-section);
+  font-family: 'IBM VGA', 'VT323', monospace;
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-align: left;
+}
+
+.tbl td {
+  padding: 8px 10px;
+  border-bottom: 1px solid rgb(255 43 161 / 15%);
+  vertical-align: top;
+}
+
+.tbl tr:hover td { background: rgb(255 43 161 / 6%); }
+
+.tbl .serial,
+.serial-col {
+  color: var(--color-lowcontrast-grey);
+  font-family: 'IBM VGA', 'VT323', monospace;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0 7px;
+  border: 1px solid currentColor;
+  font-family: 'IBM VGA', 'VT323', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  white-space: nowrap;
+}
+
+.t-adv { color: var(--color-terminal-glow); }
+.t-dec { color: var(--color-terminal-text); }
+.t-ins { color: var(--color-terminal-section); }
+.t-foi { color: var(--color-cyan); }
+.t-dir { color: var(--color-terminal-main); }
+.t-per { color: var(--color-lowcontrast-grey); }
+
+.lede { color: var(--color-terminal-secondary); }
+
+.count {
+  margin: 10px 2px;
+  color: var(--color-lowcontrast-grey);
+  font-family: 'IBM VGA', 'VT323', monospace;
+  font-size: 0.7rem;
+}
+
+/* ---- pagination ------------------------------------------------------------ */
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.pager a,
+.pager span {
+  display: inline-block;
+  min-width: 34px;
+  padding: 2px 8px;
+  border: 1px solid rgb(255 43 161 / 30%);
+  text-align: center;
+}
+
+.pager a:hover,
+.pager a:focus-visible {
+  border-color: var(--color-terminal-glow);
+}
+
+.pager .cur {
+  border-color: var(--color-terminal-text);
+  color: var(--color-terminal-main);
+  text-shadow: 0 0 2px rgb(255 43 161 / 50%), 0 0 10px rgb(255 43 161 / 20%);
+}
+
+/* ---- record detail ------------------------------------------------------------ */
+.breadcrumb {
+  margin-bottom: 14px;
+  color: var(--color-lowcontrast-grey);
+  font-family: 'IBM VGA', 'VT323', monospace;
+  font-size: 0.75rem;
+}
+
+.detail {
+  padding: 20px 24px;
+  border: 1px solid rgb(255 43 161 / 30%);
+  background:
+    linear-gradient(rgb(15 15 15 / 94%), rgb(15 15 15 / 94%)),
+    url('/assets/image/bg-dirty1.png') center / cover no-repeat;
+  box-shadow: inset 0 0 60px rgb(255 41 137 / 10%);
+}
+
+.detail h2 {
+  font-size: clamp(1.4rem, 4vw, 2.4rem);
+  text-shadow: 0 0 4px var(--color-terminal-text), 0 0 20px rgb(255 43 161 / 50%);
+}
+
+.detail .meta {
+  margin: 0 0 16px;
+  color: var(--color-terminal-section);
+  font-family: 'IBM VGA', 'VT323', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+}
+
+.detail .summary {
+  padding-left: 14px;
+  border-left: 3px solid var(--color-terminal-glow);
+}
+
+.redacted {
+  padding: 0 0.3em;
+  background: var(--color-terminal-text);
+  color: var(--color-background);
+  text-shadow: none;
+}
+
+/* ---- forms (login) / notice / error -------------------------------------------- */
+.form {
+  max-width: 460px;
+  padding: 20px 24px;
+  border: 1px solid rgb(255 41 137 / 30%);
+  background: rgb(255 41 137 / 10%);
+  box-shadow: inset 0 0 60px rgb(255 41 137 / 10%);
+}
+
+.form label {
+  display: block;
+  margin: 14px 0 4px;
+  color: var(--color-terminal-section);
+  font-family: 'IBM VGA', 'VT323', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+}
+
+.form input { width: 100%; }
+
+.form button {
+  width: 100%;
+  margin-top: 18px;
+}
+
+.err {
+  margin: 0 0 14px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-terminal-glow);
+  background: rgb(255 216 101 / 8%);
+  color: var(--color-terminal-glow);
+}
+
+.notice {
+  margin-top: 26px;
+  padding: 12px 16px;
+  border: 1px dashed rgb(255 43 161 / 30%);
+  color: var(--color-lowcontrast-grey);
+  font-family: 'IBM VGA', 'VT323', monospace;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+/* ---- footer ---------------------------------------------------------------------- */
+footer {
+  margin-top: 3rem;
+  padding: 18px 0 8px;
+  border-top: 1px solid rgb(255 43 161 / 30%);
+  color: var(--color-lowcontrast-grey);
+  text-align: center;
+}
+
+footer .footline {
+  margin: 2px 0;
+  font-family: 'IBM VGA', 'VT323', monospace;
+  font-size: 0.72rem;
+}
+
+footer .footline a { color: var(--color-terminal-secondary); }
+
+footer .foot-mark {
+  opacity: 0.6;
+}
+
+/* ---- responsive -------------------------------------------------------------------- */
+@media (max-width: 720px) {
+  .masthead {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .masthead .motto {
+    margin-left: 0;
+  }
+
+  .detail {
+    padding: 14px 14px;
+  }
+}

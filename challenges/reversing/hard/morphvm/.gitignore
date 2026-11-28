@@ -1,0 +1,6 @@
+# build artifacts (regenerated from flag.txt by build.sh / make)
+build/
+vm/program.h
+*.zip
+__pycache__/
+*.pyc

@@ -1,0 +1,14 @@
+.slim/deepwork/
+
+# Python build artifacts
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Generated player source drop
+dist/
+
+# Staged REAL flag image in the src build context (baked at build time)
+src/flag.jpg

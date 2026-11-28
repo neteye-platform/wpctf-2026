@@ -1,0 +1,66 @@
+services:
+  telemetryd:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command:
+      - python3
+      - src/server.py
+    environment:
+      STARTUP_TIME_MS: ${STARTUP_TIME_MS:-}
+    networks:
+      - capture
+    healthcheck:
+      test:
+        - CMD
+        - python3
+        - -c
+        - "from urllib.request import urlopen; assert urlopen('http://127.0.0.1:8080/health').status == 200"
+      interval: 1s
+      timeout: 2s
+      retries: 20
+      start_period: 1s
+
+  capture:
+    build:
+      context: .
+      dockerfile: Dockerfile.capture
+    network_mode: service:telemetryd
+    cap_add:
+      - NET_RAW
+    depends_on:
+      telemetryd:
+        condition: service_healthy
+    command:
+      - -p
+      - -i
+      - eth0
+      - -f
+      - tcp port 8080 or tcp port 7000
+      - -w
+      - /capture/evidence.pcapng.tmp
+    volumes:
+      - ./capture-output:/capture:Z
+
+  client:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command:
+      - python3
+      - src/client.py
+      - --host
+      - telemetryd
+      - --flag-file
+      - /run/challenge-flag/flag.txt
+    networks:
+      - capture
+    depends_on:
+      telemetryd:
+        condition: service_healthy
+    volumes:
+      - ./flag.txt:/run/challenge-flag/flag.txt:ro,Z
+
+networks:
+  capture:
+    internal: true

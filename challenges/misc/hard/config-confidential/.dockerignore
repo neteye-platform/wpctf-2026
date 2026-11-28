@@ -1,0 +1,10 @@
+solve/
+README.md
+walkthrough.md
+.env
+.env.example
+docker-compose.yml
+**/__pycache__/
+.ruff_cache/
+.git/
+flag.txt

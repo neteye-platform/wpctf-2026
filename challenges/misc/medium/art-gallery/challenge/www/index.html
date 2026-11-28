@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Art Gallery - PNG to triangle SVG | WP CTF 2026</title>
+    <link rel="icon" href="image/icons/flag.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/colors.css">
+    <link rel="stylesheet" href="css/glitch.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/app.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="screen-effect screen-effect--one" aria-hidden="true"></div>
+    <div class="screen-effect screen-effect--two" aria-hidden="true"></div>
+
+    <div class="container crt">
+      <header class="site-header">
+        <div class="brand">
+          <a href="/" aria-label="WP CTF home">
+            <img src="image/icons/logo-2026.svg" alt="WP CTF 2026" width="62" height="47">
+          </a>
+          <p>play. pwn. peak.</p>
+        </div>
+        <div id="userbar" class="userbar" hidden>
+          <span class="userbar-name">Logged in as <strong id="userbar-name"></strong></span>
+          <button type="button" id="logout-button" class="secondary">Log out</button>
+        </div>
+      </header>
+
+      <section class="hero" aria-labelledby="hero-title">
+        <h1 id="hero-title" class="heading" data-content="Art Gallery">Art Gallery</h1>
+        <p class="hero-lead">Upload a PNG and get back an SVG that is redrawn with triangles.</p>
+        <div class="terminal-panel">
+          <img src="image/icons/flag.svg" alt="" width="12" height="20">
+          $ art-gallery --help<br>
+          1. Create an account, or log in.<br>
+          2. Optionally add a few profile strings.<br>
+          3. Pick a PNG, choose the settings, and download the SVG.<span class="terminal-cursor terminal-blink" aria-hidden="true">_</span>
+        </div>
+      </section>
+
+      <div class="layout">
+        <main id="main" class="main-col" tabindex="-1">
+
+          <!-- Shown while /api/me is being checked. -->
+          <section id="view-loading" class="panel" aria-label="Loading">
+            <p id="loading-text" role="status" class="status">Checking your session...</p>
+          </section>
+
+          <!-- Logged-out view -->
+          <div id="view-guest" hidden>
+            <p id="guest-status" class="status banner" role="status" aria-live="polite" hidden></p>
+
+            <div class="two-up">
+              <section class="panel" aria-labelledby="login-title">
+                <h2 id="login-title">Log in</h2>
+                <form id="login-form" class="form" autocomplete="on">
+                  <div class="field">
+                    <label for="login-username">Username</label>
+                    <input id="login-username" name="username" type="text" required maxlength="31"
+                           autocomplete="username" autocapitalize="none" spellcheck="false">
+                  </div>
+                  <div class="field">
+                    <label for="login-password">Password</label>
+                    <input id="login-password" name="password" type="password" required maxlength="63"
+                           autocomplete="current-password">
+                  </div>
+                  <p id="login-status" class="status" role="status" aria-live="polite"></p>
+                  <div class="actions">
+                    <button type="submit" class="primary">Log in</button>
+                  </div>
+                </form>
+              </section>
+
+              <section class="panel" aria-labelledby="register-title">
+                <h2 id="register-title">Register</h2>
+                <form id="register-form" class="form" autocomplete="on">
+                  <div class="field">
+                    <label for="register-username">Username</label>
+                    <input id="register-username" name="username" type="text" required maxlength="31"
+                           autocomplete="username" autocapitalize="none" spellcheck="false"
+                           aria-describedby="register-username-hint">
+                    <p id="register-username-hint" class="hint">1 to 31 characters: letters, digits, <code>_</code>, <code>.</code> and <code>-</code>.</p>
+                  </div>
+                  <div class="field">
+                    <label for="register-password">Password</label>
+                    <input id="register-password" name="password" type="password" required maxlength="63"
+                           autocomplete="new-password" aria-describedby="register-password-hint">
+                    <p id="register-password-hint" class="hint">1 to 63 characters.</p>
+                  </div>
+                  <p id="register-status" class="status" role="status" aria-live="polite"></p>
+                  <div class="actions">
+                    <button type="submit" class="secondary">Create account</button>
+                  </div>
+                </form>
+              </section>
+            </div>
+          </div>
+
+          <!-- Logged-in view -->
+          <div id="view-user" hidden>
+
+            <section class="panel" aria-labelledby="profile-title">
+              <h2 id="profile-title">Profile strings</h2>
+              <p class="lead">
+                These short strings are saved to your account. Every SVG you generate
+                gets a copy of them, both in the file's metadata and as visible text lines
+                on the image. Up to 8 strings, 127 bytes each.
+              </p>
+
+              <p class="counter" id="profile-counter" aria-live="polite">0 of 8 strings used</p>
+              <ul id="profile-list" class="string-list" aria-label="Your profile strings"></ul>
+              <p id="profile-empty" class="hint">You have no strings yet.</p>
+
+              <form id="profile-form" class="form form-inline" autocomplete="off">
+                <div class="field grow">
+                  <label for="profile-value">New string</label>
+                  <input id="profile-value" name="value" type="text" autocomplete="off" spellcheck="false"
+                         aria-describedby="profile-bytes">
+                  <p id="profile-bytes" class="hint">0 of 127 bytes</p>
+                </div>
+                <div class="actions">
+                  <button type="submit" id="profile-add" class="secondary">
+                    <img src="image/icons/ico-plus.svg" alt="" width="20" height="20">Add
+                  </button>
+                </div>
+              </form>
+              <p id="profile-status" class="status" role="status" aria-live="polite"></p>
+            </section>
+
+            <section class="panel" aria-labelledby="generate-title">
+              <h2 id="generate-title">Generate</h2>
+              <p class="lead">
+                Choose a PNG file (up to 8 MiB). The server redraws it with triangles and returns an SVG.
+                More triangles and more tries give a closer match but take longer. It can take up to about 15 seconds.
+              </p>
+
+              <form id="generate-form" class="form" novalidate>
+                <div class="field">
+                  <label for="gen-file">PNG file</label>
+                  <input id="gen-file" name="file" type="file" accept="image/png,.png" required
+                         aria-describedby="gen-file-info">
+                  <p id="gen-file-info" class="hint">No file selected.</p>
+                </div>
+
+                <div class="field-row">
+                  <div class="field">
+                    <label for="gen-triangles">Triangles</label>
+                    <input id="gen-triangles" name="triangles" type="number" inputmode="numeric"
+                           min="1" max="2000" step="1" value="100" required aria-describedby="gen-triangles-hint">
+                    <p id="gen-triangles-hint" class="hint">1 to 2000</p>
+                  </div>
+                  <div class="field">
+                    <label for="gen-tries">Tries</label>
+                    <input id="gen-tries" name="tries" type="number" inputmode="numeric"
+                           min="1" max="500" step="1" value="100" required aria-describedby="gen-tries-hint">
+                    <p id="gen-tries-hint" class="hint">1 to 500</p>
+                  </div>
+                  <div class="field">
+                    <label for="gen-seed">Seed <span class="optional">(optional)</span></label>
+                    <input id="gen-seed" name="seed" type="number" inputmode="numeric"
+                           min="0" max="4294967295" step="1" aria-describedby="gen-seed-hint">
+                    <p id="gen-seed-hint" class="hint">0 to 4294967295. Same seed, same result.</p>
+                  </div>
+                </div>
+
+                <div class="actions">
+                  <button type="submit" id="gen-submit" class="primary">Generate SVG</button>
+                  <button type="button" id="gen-cancel" class="secondary" hidden>Cancel</button>
+                </div>
+
+                <div id="gen-progress" class="progress" hidden>
+                  <div class="progress-bar" aria-hidden="true"></div>
+                  <p class="progress-text" aria-hidden="true"><span id="gen-elapsed">0</span>s elapsed</p>
+                </div>
+                <p id="gen-status" class="status" role="status" aria-live="polite"></p>
+              </form>
+            </section>
+
+            <section id="result-panel" class="panel" aria-labelledby="result-title" hidden>
+              <h2 id="result-title">Result</h2>
+              <p id="result-info" class="hint"></p>
+              <div class="preview">
+                <img id="result-img" alt="Generated SVG preview">
+              </div>
+              <div class="actions">
+                <a id="result-download" class="button button-primary" download="art-gallery.svg" href="#">Download art-gallery.svg</a>
+              </div>
+            </section>
+          </div>
+        </main>
+
+        <aside class="sidebar" aria-labelledby="users-title">
+          <section class="panel panel-side">
+            <h2 id="users-title">Active users</h2>
+            <p id="users-summary" class="hint">Log in to see who is online.</p>
+            <ul id="users-list" class="user-list" aria-label="Active users" hidden></ul>
+            <p id="users-status" class="status" role="status" aria-live="polite"></p>
+          </section>
+        </aside>
+      </div>
+
+      <footer>
+        <a class="button button-secondary" href="#hero-title">Back to top</a>
+      </footer>
+    </div>
+  </body>
+</html>

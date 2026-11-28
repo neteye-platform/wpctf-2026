@@ -1,0 +1,15 @@
+# The handout zip is assembled explicitly in build.sh from:
+# copy_carbon, libc.so.6, ld-linux-x86-64.so.2, Dockerfile, copy_carbon.c
+
+flag.txt
+exploit.py
+walkthrough.md
+build.sh
+Dockerfile.build
+README.md
+.dockerignore
+.zipignore
+.gitignore
+*.zip
+copy-carbon/
+deploy/

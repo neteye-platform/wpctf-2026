@@ -1,0 +1,12 @@
+# Local build/test environment.
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Steghide extraction output.
+message.txt
+
+# Generated release artifacts (root JPEG artifact + player ZIP).
+its-just-appearance.jpg
+its-just-appearance.zip

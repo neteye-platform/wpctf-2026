@@ -1,0 +1,25 @@
+# syntax=docker/dockerfile:1
+# Build stage: generate the VM bytecode from flag.txt and compile the stripped
+# morphvm binary. Exported (via `docker build -o`) so build.sh can package the
+# exact artifact, independent of the host toolchain and glibc.
+FROM gcc:14.2.0-bookworm@sha256:b99b86a28812b1e6453a231a947dc43d76fe192788a12f344a9b568bf9f5d24c AS build
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends python3=3.11.2-1+b1 \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /build
+COPY Makefile flag.txt ./
+COPY compiler/build.py compiler/isa.py ./compiler/
+COPY vm/vm.c ./vm/vm.c
+
+RUN make
+
+# Fail the build if the binary rejects its own flag or leaks it in plaintext.
+RUN tr -d '\r\n' < flag.txt > /tmp/flag \
+    && ./build/morphvm < /tmp/flag | grep -q 'Accepted\.' \
+    && ! grep -aqF -f /tmp/flag build/morphvm
+
+# Export stage: only the handout binary.
+FROM scratch AS export
+COPY --from=build /build/build/morphvm /morphvm

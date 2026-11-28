@@ -1,0 +1,42 @@
+# syntax=docker/dockerfile:1
+# Build stage: compile the hardened challenge binary.
+# Exported (via `docker build -o`) so build.sh can grab the exact artifacts.
+FROM ubuntu:24.04 AS build
+
+ARG GLIBC=2.39-0ubuntu8.9
+ADD https://launchpad.net/ubuntu/+archive/primary/+files/libc6_${GLIBC}_amd64.deb \
+    https://launchpad.net/ubuntu/+archive/primary/+files/libc-bin_${GLIBC}_amd64.deb \
+    https://launchpad.net/ubuntu/+archive/primary/+files/libc-dev-bin_${GLIBC}_amd64.deb \
+    https://launchpad.net/ubuntu/+archive/primary/+files/libc6-dev_${GLIBC}_amd64.deb \
+    /tmp/glibc/
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+         linux-libc-dev libcrypt-dev rpcsvc-proto \
+    && dpkg -i /tmp/glibc/libc6_${GLIBC}_amd64.deb \
+              /tmp/glibc/libc-bin_${GLIBC}_amd64.deb \
+              /tmp/glibc/libc-dev-bin_${GLIBC}_amd64.deb \
+              /tmp/glibc/libc6-dev_${GLIBC}_amd64.deb \
+    && apt-get install -y --no-install-recommends \
+         gcc=4:13.2.0-7ubuntu1 \
+         libseccomp-dev=2.5.5-1ubuntu3.1 \
+         make=4.3-4.1build2 \
+    && test "$(dpkg-query -W -f='${Version}' libc6)"     = "$GLIBC" \
+    && test "$(dpkg-query -W -f='${Version}' libc6-dev)" = "$GLIBC" \
+    && rm -rf /var/lib/apt/lists/* /tmp/glibc
+
+WORKDIR /src
+COPY src/copy_carbon.c ./copy_carbon.c
+
+# PIE + NX + stack canary + full RELRO; CET off (not part of the intended
+# mitigation set and its enforcement is host-dependent); link libseccomp.
+RUN gcc -O2 -std=c11 -Wall -Wextra \
+        -fstack-protector-strong \
+        -fPIE -pie \
+        -fcf-protection=none \
+        -Wl,-z,relro,-z,now -Wl,-z,noexecstack \
+        -o copy_carbon copy_carbon.c -lseccomp \
+    && strip copy_carbon
+
+FROM scratch AS export
+COPY --from=build /src/copy_carbon /copy_carbon

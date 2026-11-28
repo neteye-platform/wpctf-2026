@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+#
+# steghide has no Rocky Linux 9 package, so this wrapper forwards to a Debian
+# container. generate.py, solve.py and the tests all invoke steghide through
+# $PATH, which build.sh points at this directory.
+
+set -euo pipefail
+
+TOOLS_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+CHALLENGE_DIR="$(dirname -- "$TOOLS_DIR")"
+TMP="${TMPDIR:-/tmp}"
+IMAGE="${IMAGE:-wpctf2026-tools:steghide}"
+
+CONTAINER="docker"
+if ! command -v docker > /dev/null 2>&1; then
+    CONTAINER="podman"
+fi
+
+if ! $CONTAINER image inspect "$IMAGE" > /dev/null 2>&1; then
+    $CONTAINER build --quiet --tag "$IMAGE" "$TOOLS_DIR" > /dev/null
+fi
+
+# The challenge directory and the caller's temporary directory are mounted at
+# their host paths, so arguments are passed through untouched. SELinux hosts
+# deny those mounts unless the container runs unlabelled. The container runs
+# as the calling user so files it creates in the mounted temp dirs stay
+# writable by the host-side scripts.
+exec $CONTAINER run --rm --network none \
+    --security-opt label=disable \
+    --user "$(id -u):$(id -g)" \
+    --volume "$CHALLENGE_DIR:$CHALLENGE_DIR" \
+    --volume "$TMP:$TMP" \
+    --workdir "$PWD" \
+    "$IMAGE" "$@"

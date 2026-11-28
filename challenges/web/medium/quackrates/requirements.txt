@@ -1,0 +1,11 @@
+# Organizer-side Python dependencies (not shipped to players, not installed into
+# the challenge image).
+#
+# Flag-image renderer (assets/render_flag.py, used by build.sh when rendering the
+# real flag onto the served JPG):
+pillow>=10
+#
+# Full-chain exploit (exploit.py, and the in-container PoC tests/poc_*):
+httpx>=0.27
+PyJWT>=2.8
+cryptography>=42
